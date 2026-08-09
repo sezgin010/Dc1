@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bizim Hikâyemiz ❤️</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #ff758c, #ff7eb3);
+      padding: 20px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 500px;
+      background: white;
+      padding: 35px 25px;
+      border-radius: 25px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #ff4f70;
+      margin-bottom: 15px;
+    }
+
+    h2 {
+      margin-bottom: 25px;
+      color: #333;
+    }
+
+    input {
+      width: 100%;
+      padding: 15px;
+      border: 2px solid #eee;
+      border-radius: 12px;
+      font-size: 16px;
+      outline: none;
+      margin-bottom: 15px;
+    }
+
+    button {
+      width: 100%;
+      padding: 15px;
+      border: none;
+      border-radius: 12px;
+      background: #ff4f70;
+      color: white;
+      font-size: 17px;
+      cursor: pointer;
+    }
+
+    button:hover {
+      background: #ff3158;
+    }
+
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+      min-height: 25px;
+    }
+
+    .heart {
+      font-size: 45px;
+      margin-bottom: 10px;
+    }
+
+    .progress {
+      color: #888;
+      margin-bottom: 20px;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div class="container">
+
+    <div class="heart">❤️</div>
+
+    <h1>Bizim Hikâyemiz</h1>
+
+    <div class="progress" id="progress">
+      Soru 1 / 5
+    </div>
+
+    <h2 id="question"></h2>
+
+    <input
+      type="text"
+      id="answer"
+      placeholder="Cevabını buraya yaz..."
+      autocomplete="off"
+    >
+
+    <button onclick="checkAnswer()">Cevabı Gönder ❤️</button>
+
+    <div id="result"></div>
+
+  </div>
+
+  <script>
+
+    const questions = [
+      {
+        question: "Bizim ilk buluştuğumuz park neresiydi? 🌳",
+        answer: "mevlana parkı"
+      },
+      {
+        question: "Beni ilk nerede öptün? ❤️",
+        answer: "avlu bankında"
+      },
+      {
+        question: "Biz hangi ay sevgili olduk? 🥰",
+        answer: "temmuz"
+      },
+      {
+        question: "Sezgin'in en sevdiği araba hangisi? 🚗",
+        answer: "bmw"
+      },
+      {
+        question: "Sezgin hangi takımlı? ⚽",
+        answer: "beşiktaş"
+      }
+    ];
+
+    let currentQuestion = 0;
+
+    const questionElement = document.getElementById("question");
+    const answerElement = document.getElementById("answer");
+    const resultElement = document.getElementById("result");
+    const progressElement = document.getElementById("progress");
+
+    function showQuestion() {
+
+      questionElement.textContent =
+        questions[currentQuestion].question;
+
+      progressElement.textContent =
+        `Soru ${currentQuestion + 1} / ${questions.length}`;
+
+      answerElement.value = "";
+      resultElement.textContent = "";
+      answerElement.focus();
+    }
+
+    function normalize(text) {
+      return text
+        .toLowerCase()
+        .trim()
+        .replace(/ı/g, "i")
+        .replace(/ğ/g, "g")
+        .replace(/ü/g, "u")
+        .replace(/ş/g, "s")
+        .replace(/ö/g, "o")
+        .replace(/ç/g, "c");
+    }
+
+    function checkAnswer() {
+
+      const userAnswer = normalize(answerElement.value);
+      const correctAnswer = normalize(
+        questions[currentQuestion].answer
+      );
+
+      if (userAnswer === correctAnswer) {
+
+        resultElement.style.color = "green";
+        resultElement.textContent = "Doğruuu! ❤️";
+
+        setTimeout(() => {
+
+          currentQuestion++;
+
+          if (currentQuestion < questions.length) {
+
+            showQuestion();
+
+          } else {
+
+            document.querySelector(".container").innerHTML = `
+              <div class="heart">💖</div>
+
+              <h1>Tebrikler! 🎉</h1>
+
+              <h2>
+                Bütün soruları doğru bildin! ❤️
+              </h2>
+
+              <p style="margin-top:20px; color:#666;">
+                Demek ki bizim hikâyemizi gerçekten unutmamışsın. 🥹
+              </p>
+
+              <p style="margin-top:20px; font-size:25px;">
+                ❤️❤️❤️
+              </p>
+            `;
+
+          }
+
+        }, 800);
+
+      } else {
+
+        resultElement.style.color = "red";
+        resultElement.textContent =
+          "Yanlış cevap 😏 Tekrar dene!";
+
+      }
+    }
+
+    answerElement.addEventListener("keydown", function(event) {
+
+      if (event.key === "Enter") {
+        checkAnswer();
+      }
+
+    });
+
+    showQuestion();
+
+  </script>
+
+</body>
+</html>
